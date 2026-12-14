@@ -36,6 +36,7 @@ description = "A simple archiving and compression library for Java."
 version = "0.0.0-SNAPSHOT"
 
 repositories {
+    maven("https://maven-central.storage-download.googleapis.com/maven2/")
     mavenCentral()
 }
 
