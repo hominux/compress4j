@@ -2,7 +2,14 @@ import org.gradle.api.internal.FeaturePreviews
 
 rootProject.name = "compress4j"
 
-pluginManagement { includeBuild("gradle/build-logic") { name = rootProject.name + "-build-logic" } }
+pluginManagement {
+    includeBuild("gradle/build-logic") { name = rootProject.name + "-build-logic" }
+    repositories {
+        // Google's mirror of Maven Central: Central answers 429 to shared CI and Renovate IPs.
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
+        gradlePluginPortal()
+    }
+}
 
 plugins {
     id("build-health")
