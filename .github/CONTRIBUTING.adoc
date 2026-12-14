@@ -111,6 +111,23 @@ To run the tests, execute:
 ./gradlew test
 ----
 
+=== Dependency Verification
+
+Gradle checks every dependency against `gradle/verification-metadata.xml`. A signed artifact must carry a trusted key from that file; an unsigned one must match its recorded checksum. A new version signed with an already trusted key therefore passes without a change.
+
+When the build reports a verification failure after you add or update a dependency or plugin, record the new entries:
+
+[source,bash]
+----
+./gradlew --write-verification-metadata pgp,sha256 --export-keys check assemble writeSemverPlan dependencies --rerun-tasks
+----
+
+`--rerun-tasks` matters: an up-to-date task does not download its tools, so their entries would be missing.
+
+Commit `gradle/verification-metadata.xml` and `gradle/verification-keyring.keys`, not the binary `verification-keyring.gpg`. Review every added key and checksum in the diff. A changed checksum for an unchanged version, or a new key for a known group, needs investigation.
+
+Compress4J's own releases, which the API check downloads, are trusted only when signed with the release key.
+
 === Releasing
 
 Releases are cut by a maintainer through the `Release` workflow (manual dispatch). It derives the next version from the commits since the last tag, pushes the `v<version>` tag, publishes to Maven Central and creates the GitHub release with a changelog built from the commit types. Commits with only non-releasing types, such as `chore` or `docs`, produce no release. The workflow defaults to a dry run that reports the version it would release.
