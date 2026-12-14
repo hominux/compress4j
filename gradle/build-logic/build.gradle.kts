@@ -4,8 +4,9 @@ plugins {
 
 repositories {
     maven("https://maven-central.storage-download.googleapis.com/maven2/")
-    mavenCentral()
     gradlePluginPortal()
+    // Keep last: a 429 from Central stops resolution before Gradle tries a later repository.
+    mavenCentral()
 }
 
 dependencies {
