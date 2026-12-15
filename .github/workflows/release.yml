@@ -178,7 +178,7 @@ jobs:
     needs: [plan, publish]
     if: needs.plan.outputs.release == 'true' && !inputs.dry_run
     permissions: {}
-    uses: hominux/.github/.github/workflows/announce-release.yml@cf211f65cf1bc9fe20ecb53eada2de54893b7a27 # main
+    uses: hominux/.github/.github/workflows/announce-release.yml@246a180d80b0ed7e2aa29d3c8c43df2a4f4ca65b # main
     with:
       tag: v${{ needs.plan.outputs.nextVersion }}
     secrets:
