@@ -31,6 +31,8 @@ Please follow these steps to have your contribution considered by the maintainer
 
 Because pull requests can be squash merged, the pull request title becomes the commit subject on `main`, so CI validates the title as well as every commit of the branch.
 
+Name your branch `<type>/<issue>_<snake_case_description>`, for example `fix/12_zip_symlink_check`, or `<type>/NO_ISSUE_<description>` when no issue exists.
+
 == Commit Messages
 
 A maintainer cuts each release by running the "Release" workflow on `main` with the dry run option unticked; a ticked dry run only prints the plan. The version is derived from the commit messages since the last tag, so they have to follow https://www.conventionalcommits.org/[Conventional Commits]:
@@ -116,6 +118,12 @@ To run the tests, execute:
 Releases are cut by a maintainer through the `Release` workflow (manual dispatch). It derives the next version from the commits since the last tag, pushes the `v<version>` tag, publishes to Maven Central and creates the GitHub release with a changelog built from the commit types. Commits with only non-releasing types, such as `chore` or `docs`, produce no release. The workflow defaults to a dry run that reports the version it would release.
 
 For instructions on how to perform a local deployment using JReleaser, please refer to link:../docs/jreleaser-local-deployment.adoc[JReleaser Local Deployment].
+
+== Working with AI tools (optional)
+
+You may use an AI tool, and you stay the author of the change. Read every changed line, run `./gradlew check` before you push, and check each claim an AI tool makes against the code. Extraction is a security boundary, so review limit and symlink handling yourself.
+
+The workflow is the same with or without a tool: work from an issue, review your own diff locally, then open one pull request. Never edit a test to make it pass.
 
 == Coding Style
 
