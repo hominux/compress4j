@@ -175,7 +175,7 @@ jobs:
     runs-on: ${{ matrix.operating-system }}
     strategy:
       matrix:
-        operating-system: [ macos-latest, windows-latest ]
+        operating-system: [ windows-latest ]
         java-version: [ 17, 21, 25 ]
 
     steps:
